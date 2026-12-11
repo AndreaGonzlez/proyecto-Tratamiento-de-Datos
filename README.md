@@ -42,21 +42,22 @@ Las etiquetas se generaron en parte con herramientas automáticas de PLN aplicad
  
 **Distribución de la variable objetivo.** Las 39 clases están muy desbalanceadas. La más frecuente, *biological sciences*, reúne el 10,8 % de los proyectos, y varias clases tienen menos de 40 ejemplos en todo el dataset (*other medical sciences*, *veterinary sciences*, *environmental biotechnology*, *agricultural biotechnology*, *media and communications*).
  
-![Distribución de clases L2](figures/eda_clases_l2.png)
+![Distribución de clases L2](./resultados/paso2_plot1.png)
  
 **Baseline (clase mayoritaria).** Este es el modelo de referencia que todo lo demás debe superar:
  
 | Nivel | Accuracy | Macro-F1 |
 |---|---|---|
 | L2 (39 clases) | 10,83 % | 0,005 |
-| L1 (6 clases) | [PENDIENTE: `results/resultados.md`] | [PENDIENTE] |
+| L1 (6 clases) | 39.16 % | 0.0938 |
  
 El macro-F1 del baseline es casi nulo porque solo la clase mayoritaria tiene F1 > 0. Por eso usamos **macro-F1 como métrica principal**: con este desbalance, la accuracy premia acertar las clases grandes e ignorar las pequeñas.
  
 **Estadísticas básicas.** Los resúmenes tienen de media **265 palabras**, con una distribución muy concentrada entre 250 y 300. La mayoría de los proyectos empezaron entre 2015 y 2021. Los principales países coordinadores son UK, ES, DE, FR e IT.
  
-![Estadísticas básicas](figures/eda_estadisticas_basicas.png)
- 
+![Estadísticas básicas](./resultados/paso2_plot3.png)
+![Distribución de clases L1](./resultados/paso2_plot2.png)
+
 **Texto.** Los términos más frecuentes son genéricos del dominio (*project*, *development*, *system*, *will*, *based*, *aim*...). Se comportan como *stopwords* específicas del corpus, y por eso aplicamos poda por frecuencia máxima de documento (`max_df=0.5`).
  
 ![Nube de palabras](./resultados/paso2_plot4_nubepalabras.png)
