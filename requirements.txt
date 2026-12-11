@@ -1,0 +1,16 @@
+numpy
+pandas
+openpyxl
+matplotlib
+seaborn
+wordcloud
+scikit-learn
+scipy
+spacy
+gensim
+torch
+transformers
+datasets
+accelerate
+tabulate
+# Modelo de spaCy: python -m spacy download en_core_web_sm
