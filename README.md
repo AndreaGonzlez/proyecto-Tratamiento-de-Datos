@@ -125,7 +125,7 @@ Todos los hiperparámetros se eligen por **macro-F1 en validación**. El conjunt
  
 ### 4.3 Matriz de confusión
  
-![Matriz de confusión top 10](figures/matriz_confusion_top10.png)
+![Matriz de confusión top 10](./resultados/paso8_plot1.png)
  
 [PENDIENTE: añadir `figures/matriz_confusion_completa.png`, la matriz completa de 39 clases normalizada y agrupada por nivel 1, donde los bloques de la diagonal son categorías hermanas.]
  
