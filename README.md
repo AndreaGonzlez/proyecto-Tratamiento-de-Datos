@@ -60,8 +60,7 @@ El macro-F1 del baseline es casi nulo porque solo la clase mayoritaria tiene F1 
 **Texto.** Los términos más frecuentes son genéricos del dominio (*project*, *development*, *system*, *will*, *based*, *aim*...). Se comportan como *stopwords* específicas del corpus, y por eso aplicamos poda por frecuencia máxima de documento (`max_df=0.5`).
  
 ![Nube de palabras](./resultados/paso2_plot4_nubepalabras.png)
- 
-[PENDIENTE: añadir `figures/eda_top_terminos.png` y los ejemplos por clase que imprime el notebook]
+
 --- Ejemplos por clase ---
 [biological sciences] Understanding how organisms adapt to their environments is a long-standing problem in Biology with far-reaching implications: adaptation affects the ability of species to survive in changing environments, host-pathogen interactions, and resistance to...
 
