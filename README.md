@@ -59,7 +59,7 @@ El macro-F1 del baseline es casi nulo porque solo la clase mayoritaria tiene F1 
  
 **Texto.** Los términos más frecuentes son genéricos del dominio (*project*, *development*, *system*, *will*, *based*, *aim*...). Se comportan como *stopwords* específicas del corpus, y por eso aplicamos poda por frecuencia máxima de documento (`max_df=0.5`).
  
-![Nube de palabras](nube_palabras.png)
+![Nube de palabras](./resultados/paso2_plot4_nubepalabras.png)
  
 [PENDIENTE: añadir `figures/eda_top_terminos.png` y los ejemplos por clase que imprime el notebook]
  
