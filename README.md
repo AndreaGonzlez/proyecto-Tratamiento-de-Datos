@@ -203,7 +203,7 @@ Entrenamos tres clasificadores (LogReg con la misma búsqueda de hiperparámetro
 2. Abrid `ProyectoFinalDatos.ipynb` en **Google Colab con GPU** (Entorno de ejecución → Cambiar tipo → GPU T4) y ejecutad todas las celdas. La primera celda instala las dependencias y el modelo de spaCy.
 3. Las figuras se guardan en `figures/` y las tablas en `results/`.
  
-En local: `pip install -r requirements.txt && python -m spacy download en_core_web_sm`. Sin GPU, los embeddings BERT y sobre todo el fine-tuning son muy lentos.
+En local: `pip install -r requirements.txt && python -m spacy download en_core_web_sm`. 
  
 Semilla fija (`SEED=42`) para Python, NumPy, PyTorch, la partición, Word2Vec, el MLP y el `Trainer`.
  
