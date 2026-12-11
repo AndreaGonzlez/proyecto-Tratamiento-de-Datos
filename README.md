@@ -62,6 +62,17 @@ El macro-F1 del baseline es casi nulo porque solo la clase mayoritaria tiene F1 
 ![Nube de palabras](./resultados/paso2_plot4_nubepalabras.png)
  
 [PENDIENTE: añadir `figures/eda_top_terminos.png` y los ejemplos por clase que imprime el notebook]
+--- Ejemplos por clase ---
+[biological sciences] Understanding how organisms adapt to their environments is a long-standing problem in Biology with far-reaching implications: adaptation affects the ability of species to survive in changing environments, host-pathogen interactions, and resistance to...
+
+[computer and information sciences] Data explosion on the web, fuelled by social networking, micro-blogging, as well as crowdsourcing, has led to the Big Data phenomenon. This is characterized by increasing volumes of structured, semi-structured and unstructured data, originating from ...
+
+[physical sciences] In the last decades, X-ray astronomy provided a wealth of information on the neutron star thermal history, surface temperature distribution, surface magnetic field strength, outburst and flaring activity. It has been recently shown, that many of thes...
+
+[environmental engineering] ENHANCE (Environmental Humanities for a Concerned Europe) will provide the first fully coordinated training programme for Environmental Humanities in Europe. It will train twelve early-stage researchers, joining three leading universities for environ...
+
+[basic medicine] The current Ebola Virus Disease (EVD) outbreak has caused more than 5000 deaths within a few months in West Africa (Guinea, Sierra Leone and Liberia being the most severely affected countries), including numerous healthcare workers. It is now is seri...
+
  
 ## 3. Metodología
  
