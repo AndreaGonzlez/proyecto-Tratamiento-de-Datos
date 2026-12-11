@@ -118,10 +118,10 @@ Todos los hiperparámetros se eligen por **macro-F1 en validación**. El conjunt
  
 *Entre corchetes, el IC 95 % por bootstrap. [PENDIENTE: sustituir la tabla por `results/resultados.md`, que incluye el IC de todos los modelos.]*
  
-![Curvas de validación LogReg](figures/curvas_validacion_logreg.png)
-![Curvas MLP Word2Vec](figures/curvas_mlp_word2vec.png)
-![Curvas MLP BERT](figures/curvas_mlp_bert_congelado.png)
-![Curvas fine-tuning](figures/curvas_finetuning_l2.png)
+![Curvas de validación LogReg](./resultados/paso6_plot3_LogReg.png)
+![Curvas MLP Word2Vec](./resultados/paso6_plot1_MPL.png)
+![Curvas MLP BERT](./resultados/paso6_plot2_MPL_BERT.png)
+![Curvas fine-tuning](./resultados/paso7_plot1_FineTuning.png)
  
 **¿Qué diferencia es significativa?** El IC 95 % del macro-F1 del mejor modelo tiene una semianchura de **±0,022**. Con unos 4.800 ejemplos de test, una diferencia de macro-F1 menor de ~0,02–0,03 entre dos modelos **no debe interpretarse**. La tabla de bootstrap pareado (`results/diferencias_pareadas.csv`) lo comprueba para cada pareja: [PENDIENTE: pegar la tabla].
  
