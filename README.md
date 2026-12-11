@@ -126,7 +126,9 @@ Todos los hiperparámetros se eligen por **macro-F1 en validación**. El conjunt
 ### 4.3 Matriz de confusión
  
 ![Matriz de confusión top 10](./resultados/paso8_plot1.png)
-![Matriz de confusión completa con las 39 clases normalizada y agrupada por nivel 1, donde los bloques de la diagonal son categorías hermanas](./resultados/paso8_plot2.png)
+
+Matriz de confusión completa con las 39 clases normalizada y agrupada por nivel 1, donde los bloques de la diagonal son categorías hermanas. 
+![Matriz de confusión completa](./resultados/paso8_plot2.png)
  
 Las confusiones más frecuentes tienen sentido temático: *biological sciences* ↔ *basic medicine* / *clinical medicine*, *clinical medicine* ↔ *basic medicine*, *electrical engineering* ↔ *computer and information sciences*, y *chemical sciences* ↔ *physical sciences*.
  
