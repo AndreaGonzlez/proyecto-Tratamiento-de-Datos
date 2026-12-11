@@ -104,19 +104,9 @@ Todos los hiperparámetros se eligen por **macro-F1 en validación**. El conjunt
  
 ## 4. Resultados y discusión
  
-### 4.1 Comparación de representaciones y modelos (nivel 2, 39 clases, test)
+### 4.1 Comparación de representaciones y modelos
  
-| Representación | Modelo | Macro-F1 val | **Macro-F1 test** | Accuracy test |
-|---|---|---|---|---|
-| — | Baseline clase mayoritaria | — | 0,005 | 0,108 |
-| TF-IDF | LogReg (C=5, balanced) | 0,402 | **0,400** [0,381, 0,425] | 0,518 |
-| Word2Vec | LogReg (C=5, None) | 0,287 | 0,290 | 0,449 |
-| BERT congelado | LogReg (C=0.1, balanced) | 0,287 | 0,283 | 0,395 |
-| Word2Vec | MLP PyTorch | 0,305 | 0,318 | 0,477 |
-| BERT congelado | MLP PyTorch | 0,303 | 0,302 | 0,465 |
-| Texto bruto | Fine-tuning DistilBERT | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
- 
-*Entre corchetes, el IC 95 % por bootstrap. [PENDIENTE: sustituir la tabla por `results/resultados.md`, que incluye el IC de todos los modelos.]*
+![Curvas de validación LogReg](./resultados/tabla_comparativa.png)
  
 ![Curvas de validación LogReg](./resultados/paso6_plot3_LogReg.png)
 ![Curvas MLP Word2Vec](./resultados/paso6_plot1_MPL.png)
