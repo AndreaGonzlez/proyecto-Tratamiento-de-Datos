@@ -206,9 +206,7 @@ Entrenamos tres clasificadores (LogReg con la misma búsqueda de hiperparámetro
 ├── README.md                    ← este informe
 ├── ProyectoFinalDatos.ipynb     ← todo el código (EDA, representaciones, modelos, evaluación, extensión)
 ├── requirements.txt
-├── data/README.md               ← dónde colocar projects.xlsx y SciVocCodes.xlsx (no se suben)
-├── figures/                     ← figuras generadas por el notebook
-└── results/                     ← tablas generadas (resultados.md/csv, por clase, diferencias pareadas, errores)
+└── resultados/                  ← figuras y tablas generadas por el notebook
 ```
  
 **Cómo ejecutar**
