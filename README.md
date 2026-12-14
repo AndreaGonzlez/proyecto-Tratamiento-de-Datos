@@ -83,7 +83,7 @@ El macro-F1 del baseline es casi nulo porque solo la clase mayoritaria tiene F1 
 |---|---|
 | **TF-IDF** | Preprocesado con spaCy (`en_core_web_sm`): tokenización, minúsculas, solo tokens alfabéticos, eliminación de stopwords y tokens de ≤2 caracteres, y **lematización**. `TfidfVectorizer(min_df=5, max_df=0.5, ngram_range=(1,2), max_features=20000, sublinear_tf=True)`, con normalización L2. Vocabulario de 20.000 términos. **Ajustado solo con train.** |
 | **Word2Vec** | Skip-gram (`vector_size=200, window=5, min_count=5`) **entrenado por nosotros solo con train**, sobre los tokens ya preprocesados. Cada documento es la **media** de sus vectores de palabra. Las palabras **OOV se omiten**: suponen un 2,6 % de los tokens en train, 3,5 % en val y 3,6 % en test. Solo 1 documento (val) se queda sin tokens utilizables y se representa con el vector cero. `StandardScaler` ajustado en train. |
-| **BERT congelado** | `bert-base-uncased` como extractor de características, sin actualizar pesos. Usa el **texto sin preprocesar**. El vector de documento es el **mean pooling** de `last_hidden_state` ponderado por la `attention_mask`, de modo que el padding no cuenta. Los resúmenes de más de 512 tokens se **truncan** conservando el inicio: [PENDIENTE: % truncado que imprime el notebook; en una submuestra de prueba fue ~0,05 %, con una mediana de 367 tokens]. `StandardScaler` ajustado en train. |
+| **BERT congelado** | `bert-base-uncased` como extractor de características, sin actualizar pesos. Usa el **texto sin preprocesar**. El vector de documento es el **mean pooling** de `last_hidden_state` ponderado por la `attention_mask`, de modo que el padding no cuenta. Los resúmenes de más de 512 tokens se **truncan** conservando el inicio: solo un 0,09% en train (mediana de 367 tokens, percentil 95 de 423). `StandardScaler` ajustado en train. |
  
 Todos los parámetros que se estiman a partir de los datos (vocabulario, IDF, Word2Vec, escaladores, codificadores) se ajustan **solo con la partición de entrenamiento** y después se aplican a validación y test.
  
@@ -113,17 +113,27 @@ Todos los hiperparámetros se eligen por **macro-F1 en validación**. El conjunt
 ![Curvas MLP BERT](./resultados/paso6_plot2_MLP_BERT.png)
 ![Curvas fine-tuning](./resultados/paso7_plot1_FineTuning.png)
  
-**¿Qué diferencia es significativa?** El IC 95 % del macro-F1 del mejor modelo tiene una semianchura de **±0,022**. Con unos 4.800 ejemplos de test, una diferencia de macro-F1 menor de ~0,02–0,03 entre dos modelos **no debe interpretarse**. La tabla de bootstrap pareado (`results/diferencias_pareadas.csv`) lo comprueba para cada pareja: [PENDIENTE: pegar la tabla].
+**¿Qué diferencia es significativa?** El IC 95 % del macro-F1 del mejor modelo tiene una semianchura de **±0,022**. Con unos 4.800 ejemplos de test, una diferencia de macro-F1 menor de ~0,02–0,03 entre dos modelos **no debe interpretarse**. La tabla de bootstrap pareado (`results/diferencias_pareadas.csv`) lo comprueba para cada pareja:
+
+| Comparación | Diferencia Macro-F1 | IC 95 % | Significativa |
+| :--- | ---: | :--- | :---: |
+| TF-IDF + LogReg − Word2Vec + LogReg | +0,1147 | [0,0969, 0,1330] | Sí |
+| TF-IDF + LogReg − BERT congelado + LogReg | +0,1178 | [0,0981, 0,1380] | Sí |
+| TF-IDF + LogReg − Word2Vec + MLP | +0,0827 | [0,0619, 0,1020] | Sí |
+| TF-IDF + LogReg − BERT congelado + MLP | +0,0841 | [0,0568, 0,1087] | Sí |
+| TF-IDF + LogReg − Fine-tuning DistilBERT | +0,0577 | [0,0362, 0,0796] | Sí |
+
+
  
 **Discusión.**
 - **TF-IDF + regresión logística es claramente la mejor representación** de las tres que no requieren fine-tuning. Supera a Word2Vec y a BERT congelado en unos 0,08–0,12 puntos de macro-F1, muy por encima del margen de ±0,022. Es coherente con lo esperado: la tarea consiste en distinguir *áreas temáticas*, y el vocabulario técnico concreto de cada área (p. ej. *protein*, *quantum*, *archaeological*) es muy discriminante. Un modelo lineal sobre TF-IDF disperso aprovecha directamente esos términos.
-- **Word2Vec y BERT congelado empatan** con LogReg (0,290 frente a 0,283, diferencia dentro de la incertidumbre). Ambos **promedian** el documento en un vector denso, lo que diluye los términos más discriminantes. En BERT, además, el *mean pooling* de un modelo preentrenado para *masked language modelling* no está optimizado para medir similitud temática si no se ajusta a la tarea.
-- El **MLP mejora ligeramente a LogReg** sobre las representaciones densas (+0,03 en Word2Vec y +0,02 en BERT). Esas diferencias están en el límite de lo significativo y no las sobreinterpretamos.
-- **Fine-tuning:** [PENDIENTE: comentar si supera a TF-IDF y si la diferencia es significativa. Es el único experimento en el que el Transformer aprende de las etiquetas. Si no supera a TF-IDF, es un resultado válido que se explica por el techo de la etiqueta y por la potencia del vocabulario técnico.]
+- **Word2Vec y BERT congelado empatan** con LogReg (0,286 frente a 0,283, diferencia dentro de la incertidumbre). Ambos **promedian** el documento en un vector denso, lo que diluye los términos más discriminantes. En BERT, además, el *mean pooling* de un modelo preentrenado para *masked language modelling* no está optimizado para medir similitud temática si no se ajusta a la tarea.
+- El **MLP mejora ligeramente a LogReg** sobre las representaciones densas (+0,032 en Word2Vec y +0,035 en BERT). Esas diferencias están en el límite de lo significativo y no las sobreinterpretamos.
+- **Fine-tuning:** alcanza el mejor rendimiento de todos los modelos en *accuracy* (0,573 frente a 0,518 de TF-IDF + LogReg), pero queda por debajo en *macro-F1* (0,342 frente a 0,400; diferencia de −0,058, estadísticamente significativa con IC 95 % [0,036, 0,080]). Esta divergencia se explica principalmente por el desbalanceo: mientras LogReg utiliza `class_weight="balanced"` para reforzar las clases minoritarias, el fine-tuning (al igual que el MLP) se entrenó con entropía cruzada sin ponderar durante 3 épocas, priorizando las clases más frecuentes. Además, en una clasificación temática con vocabulario técnico muy específico, la representación dispersa TF-IDF sigue siendo especialmente competitiva.
  
 ### 4.2 Rendimiento por clase (mejor modelo)
  
-[PENDIENTE: resumir `results/por_clase_mejor_modelo.csv`.] En la ejecución con TF-IDF + LogReg, las clases grandes y con vocabulario propio obtienen F1 de 0,55–0,63 (*mathematics*, *biological sciences*, *environmental engineering*, *medical biotechnology*, *philosophy, ethics and religion*). Las clases con muy pocos ejemplos tienen F1 = 0: *agricultural biotechnology* (5 en test), *environmental biotechnology* (4), *media and communications* (6), *other medical sciences* (1) y *veterinary sciences* (3). Con 1–6 ejemplos de test, el F1 de esas clases es extremadamente ruidoso y aun así arrastra el macro-F1 hacia abajo. También son clases «transversales» que solapan con categorías más grandes.
+En la ejecución con TF-IDF + LogReg, las clases grandes y con vocabulario propio obtienen F1 de 0,55–0,63 (*mathematics*, *biological sciences*, *environmental engineering*, *medical biotechnology*, *philosophy, ethics and religion*). Las clases con muy pocos ejemplos tienen F1 = 0: *agricultural biotechnology* (5 en test), *environmental biotechnology* (4), *media and communications* (6), *other medical sciences* (1) y *veterinary sciences* (3). Con 1–6 ejemplos de test, el F1 de esas clases es extremadamente ruidoso y aun así arrastra el macro-F1 hacia abajo. También son clases «transversales» que solapan con categorías más grandes.
  
 ### 4.3 Matriz de confusión
  
@@ -141,7 +151,7 @@ Análisis sobre los 2.314 errores del mejor modelo (de 4.798 ejemplos de test):
 | Medida | Valor |
 |---|---|
 | Errores entre categorías **hermanas** (mismo nivel 1) | **33,4 %** |
-| Idem si los errores fueran aleatorios | [PENDIENTE: `results/analisis_errores.json`] |
+| Idem si los errores fueran aleatorios | **16,43 %** |
 | Errores en los que la clase predicha es **otra categoría L2 del propio proyecto** (descartada al quedarnos con la primera) | **53,2 %** |
 | Accuracy si esas predicciones se consideraran acierto | ~77,4 % (frente a 51,8 %) |
  
@@ -150,14 +160,14 @@ Análisis sobre los 2.314 errores del mejor modelo (de 4.798 ejemplos de test):
 ### 4.5 Granularidad: nivel 1 (6 clases)
  
 | Representación | Modelo | Macro-F1 test (L1) | Accuracy test (L1) | Macro-F1 test (L2) |
-|---|---|---|---|---|
-| TF-IDF | LogReg (C=5, balanced) | **0,626** | 0,671 | 0,400 |
-| Word2Vec | LogReg (C=1, None) | 0,566 | 0,649 | 0,290 |
+| :--- | :--- | ---: | ---: | ---: |
+| TF-IDF | LogReg (C=5, balanced) | 0,626 | 0,671 | 0,400 |
+| Word2Vec | LogReg (C=0.1, None) | 0,575 | 0,650 | 0,286 |
 | BERT congelado | LogReg (C=0.1, None) | 0,578 | 0,650 | 0,283 |
  
-Al pasar a 6 clases el macro-F1 sube de 0,40 a 0,63 y **TF-IDF sigue en primer lugar**. Word2Vec y BERT congelado vuelven a quedar **empatados** (0,566 frente a 0,578, dentro de la incertidumbre). Su orden relativo se invierte respecto al nivel 2, pero en ningún nivel la diferencia entre ellos es significativa. Por tanto, **el ranking de las representaciones no cambia** de forma significativa con la granularidad. Con clases más gruesas, la ventaja de TF-IDF se reduce (de ~0,11 a ~0,05–0,06), porque las representaciones densas, que captan el «tema general», bastan mejor para distinguir 6 grandes áreas que 39 subáreas.
+Al pasar a 6 clases el macro-F1 sube de 0,40 a 0,63 y **TF-IDF sigue en primer lugar**. Word2Vec y BERT congelado vuelven a quedar **empatados** (0,575 frente a 0,578, dentro de la incertidumbre). Su orden relativo se invierte respecto al nivel 2, pero en ningún nivel la diferencia entre ellos es significativa. Por tanto, **el ranking de las representaciones no cambia** de forma significativa con la granularidad. Con clases más gruesas, la ventaja de TF-IDF se reduce (de ~0,11 a ~0,05–0,06), porque las representaciones densas, que captan el «tema general», bastan mejor para distinguir 6 grandes áreas que 39 subáreas.
  
-Como control, también se calcula el L1 obtenido al **subir en la jerarquía la predicción L2** del mejor modelo: [PENDIENTE: valor que imprime el notebook].
+Como control, también se calcula el L1 obtenido al subir en la jerarquía la predicción L2 del mejor modelo (TF-IDF + LogReg): obtiene un **Macro-F1 de 0,637**, ligeramente superior al clasificador entrenado directamente en L1 (0,626), aunque dentro de la incertidumbre de la partición de test.
  
 ## 5. Extensión: ¿qué aporta el texto frente a los metadatos?
  
@@ -166,22 +176,23 @@ Entrenamos tres clasificadores (LogReg con la misma búsqueda de hiperparámetro
 2. **Solo texto:** TF-IDF + LogReg (sección 4).
 3. **Texto + metadatos:** concatenación de ambas matrices.
  
-| Entrada | Macro-F1 test | Accuracy test |
-|---|---|---|
-| Solo metadatos | [PENDIENTE] | [PENDIENTE] |
-| Solo texto (TF-IDF) | 0,400 | 0,518 |
-| Texto + metadatos | [PENDIENTE] | [PENDIENTE] |
+| Entrada | Macro-F1 test | IC 95 % | Accuracy test |
+| :--- | ---: | :--- | ---: |
+| Solo metadatos | 0,027 | [0,025, 0,030] | 0,146 |
+| Solo texto (TF-IDF) | 0,400 | [0,381, 0,426] | 0,518 |
+| Texto + metadatos | 0,391 | [0,373, 0,416] | 0,511 |
  
-[PENDIENTE: discusión. En una prueba con una submuestra, los metadatos solos apenas superaban el baseline y añadirlos al TF-IDF no mejoraba, o incluso empeoraba. Conclusión esperada: casi todo lo que consigue el modelo procede del resumen; los metadatos de financiación, duración y país dicen muy poco sobre el área temática. Indicad la diferencia pareada que imprime el notebook.]
+Los metadatos por sí solos apenas superan el baseline mayoritario (macro-F1 de 0,027 frente a 0,005; *accuracy* de 0,146 frente a 0,108), lo que indica que el coste, la duración, la financiación o el país coordinador contienen muy poca información sobre el área científica del proyecto. Al combinarlos con TF-IDF el rendimiento no mejora respecto a usar solo el resumen: la diferencia pareada es de **−0,0084** (IC 95 % `[−0,0225, +0,0060]`), no significativa al contener el cero. En consecuencia, prácticamente toda la capacidad predictiva procede del contenido textual del resumen.
  
 ## 6. Conclusiones y limitaciones
  
 **Conclusiones**
-- Todos los modelos superan con claridad el baseline (macro-F1 0,005). El mejor modelo sin fine-tuning, **TF-IDF + regresión logística**, alcanza un **macro-F1 de 0,40 (IC 95 % [0,38, 0,43])** a nivel 2 y de **0,63** a nivel 1.
+- Todos los modelos superan con claridad el baseline (macro-F1 0,005). El mejor modelo en macro-F1, **TF-IDF + regresión logística**, alcanza un **macro-F1 de 0,40 (IC 95 % [0,38, 0,43])** a nivel 2 y de **0,63** a nivel 1.
 - Para esta tarea temática, **una representación dispersa de términos con un modelo lineal supera a los embeddings densos promediados**, tanto Word2Vec como BERT congelado, de forma significativa.
 - **Más de la mitad de los errores corresponden a otra categoría real del proyecto**, así que el rendimiento está limitado sobre todo por la ambigüedad de la etiqueta y no tanto por el modelo.
-- [PENDIENTE: conclusión sobre el fine-tuning y sobre la extensión.]
- 
+- El fine-tuning de `distilbert-base-uncased` consigue la mayor *accuracy* global (0,573 frente a 0,518), pero queda por debajo de TF-IDF + LogReg en macro-F1 (0,342 frente a 0,400), reflejando el impacto de entrenar sin ponderación de clases frente a `class_weight="balanced"` en un problema muy desbalanceado.
+- La extensión confirma que los metadatos administrativos y económicos aportan señal mínima por sí solos (macro-F1 de 0,027) y no mejoran significativamente al modelo basado únicamente en texto (−0,0084, IC 95 % `[−0,0225, +0,0060]`).
+
 **Limitaciones**
 - Las etiquetas se generaron en parte a partir del propio texto mediante PLN automático, y al reducir el problema a etiqueta única se elige arbitrariamente la primera categoría.
 - Las clases con muy pocos ejemplos (1–6 en test) tienen un F1 muy ruidoso que influye mucho en el macro-F1.
@@ -209,3 +220,7 @@ En local: `pip install -r requirements.txt && python -m spacy download en_core_w
 Semilla fija (`SEED=42`) para Python, NumPy, PyTorch, la partición, Word2Vec, el MLP y el `Trainer`.
  
 ## 8. Reconocimiento de autoría
+
+- **Datos y planteamiento:** conjunto de datos CORDIS H2020 (`projects.xlsx`) y taxonomía EuroSciVoc (`SciVocCodes.xlsx`) proporcionados en la asignatura *Tratamiento de Datos* (UC3M).
+- **Librerías y modelos preentrenados:** implementación desarrollada por el equipo apoyándose en `scikit-learn`, `PyTorch`, `spaCy` (`en_core_web_sm`), `Gensim` y `Hugging Face Transformers` (`bert-base-uncased` y `distilbert-base-uncased`).
+- **Otras fuentes / herramientas:** se ha utilizado IA de forma puntual como apoyo en la depuración de código y en la revisión de estilo y formato del informe; todo el diseño metodológico, la ejecución de los experimentos y la interpretación de los resultados han sido realizados y validados por el equipo.
