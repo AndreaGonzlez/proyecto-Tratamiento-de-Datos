@@ -117,11 +117,11 @@ Todos los hiperparámetros se eligen por **macro-F1 en validación**. El conjunt
 
 | Comparación | Diferencia Macro-F1 | IC 95 % | Significativa |
 | :--- | ---: | :--- | :---: |
-| TF-IDF + LogReg − Word2Vec + LogReg | +0,1147 | [0,0969, 0,1330] | Sí |
+| TF-IDF + LogReg − Word2Vec + LogReg | +0,1066 | [0,0879, 0,1266] | Sí |
 | TF-IDF + LogReg − BERT congelado + LogReg | +0,1178 | [0,0981, 0,1380] | Sí |
-| TF-IDF + LogReg − Word2Vec + MLP | +0,0827 | [0,0619, 0,1020] | Sí |
+| TF-IDF + LogReg − Word2Vec + MLP | +0,0905 | [0,0697, 0,1115] | Sí |
 | TF-IDF + LogReg − BERT congelado + MLP | +0,0841 | [0,0568, 0,1087] | Sí |
-| TF-IDF + LogReg − Fine-tuning DistilBERT | +0,0577 | [0,0362, 0,0796] | Sí |
+| TF-IDF + LogReg − Fine-tuning DistilBERT | +0,0569 | [0,0346, 0,0786] | Sí |
 
 
  
