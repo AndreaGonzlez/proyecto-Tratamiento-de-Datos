@@ -50,7 +50,7 @@ Las etiquetas se generaron en parte con herramientas automáticas de PLN aplicad
 | Nivel | Accuracy | Macro-F1 |
 |---|---|---|
 | L2 (39 clases) | 10,83 % | 0,005 |
-| L1 (6 clases) | 39.16 % | 0.0938 |
+| L1 (6 clases) | 39.16 % | 0,0938 |
  
 El macro-F1 del baseline es casi nulo porque solo la clase mayoritaria tiene F1 > 0. Por eso usamos **macro-F1 como métrica principal**: con este desbalance, la accuracy premia acertar las clases grandes e ignorar las pequeñas.
  
