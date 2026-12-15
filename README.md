@@ -161,11 +161,11 @@ Análisis sobre los 2.314 errores del mejor modelo (de 4.798 ejemplos de test):
  
 | Representación | Modelo | Macro-F1 test (L1) | Accuracy test (L1) | Macro-F1 test (L2) |
 | :--- | :--- | ---: | ---: | ---: |
-| TF-IDF | LogReg (C=5, balanced) | 0,626 | 0,671 | 0,400 |
-| Word2Vec | LogReg (C=0.1, None) | 0,575 | 0,650 | 0,286 |
+| TF-IDF | LogReg (C=5, balanced) | 0,626 | 0,670 | 0,400 |
+| Word2Vec | LogReg (C=0.1, None) | 0,579 | 0,653 | 0,294 |
 | BERT congelado | LogReg (C=0.1, None) | 0,578 | 0,650 | 0,283 |
  
-Al pasar a 6 clases el macro-F1 sube de 0,40 a 0,63 y **TF-IDF sigue en primer lugar**. Word2Vec y BERT congelado vuelven a quedar **empatados** (0,575 frente a 0,578, dentro de la incertidumbre). Su orden relativo se invierte respecto al nivel 2, pero en ningún nivel la diferencia entre ellos es significativa. Por tanto, **el ranking de las representaciones no cambia** de forma significativa con la granularidad. Con clases más gruesas, la ventaja de TF-IDF se reduce (de ~0,11 a ~0,05–0,06), porque las representaciones densas, que captan el «tema general», bastan mejor para distinguir 6 grandes áreas que 39 subáreas.
+Al pasar a 6 clases el macro-F1 sube de 0,40 a 0,63 y **TF-IDF sigue en primer lugar**. Word2Vec y BERT congelado vuelven a quedar **empatados** (0,579 frente a 0,578, dentro de la incertidumbre). Su orden relativo se invierte respecto al nivel 2, pero en ningún nivel la diferencia entre ellos es significativa. Por tanto, **el ranking de las representaciones no cambia** de forma significativa con la granularidad. Con clases más gruesas, la ventaja de TF-IDF se reduce (de ~0,11 a ~0,05–0,06), porque las representaciones densas, que captan el «tema general», bastan mejor para distinguir 6 grandes áreas que 39 subáreas.
  
 Como control, también se calcula el L1 obtenido al subir en la jerarquía la predicción L2 del mejor modelo (TF-IDF + LogReg): obtiene un **Macro-F1 de 0,637**, ligeramente superior al clasificador entrenado directamente en L1 (0,626), aunque dentro de la incertidumbre de la partición de test.
  
@@ -190,7 +190,7 @@ Los metadatos por sí solos apenas superan el baseline mayoritario (macro-F1 de 
 - Todos los modelos superan con claridad el baseline (macro-F1 0,005). El mejor modelo en macro-F1, **TF-IDF + regresión logística**, alcanza un **macro-F1 de 0,40 (IC 95 % [0,38, 0,43])** a nivel 2 y de **0,63** a nivel 1.
 - Para esta tarea temática, **una representación dispersa de términos con un modelo lineal supera a los embeddings densos promediados**, tanto Word2Vec como BERT congelado, de forma significativa.
 - **Más de la mitad de los errores corresponden a otra categoría real del proyecto**, así que el rendimiento está limitado sobre todo por la ambigüedad de la etiqueta y no tanto por el modelo.
-- El fine-tuning de `distilbert-base-uncased` consigue la mayor *accuracy* global (0,573 frente a 0,518), pero queda por debajo de TF-IDF + LogReg en macro-F1 (0,342 frente a 0,400), reflejando el impacto de entrenar sin ponderación de clases frente a `class_weight="balanced"` en un problema muy desbalanceado.
+- El fine-tuning de `distilbert-base-uncased` consigue la mayor *accuracy* global (0,574 frente a 0,518), pero queda por debajo de TF-IDF + LogReg en macro-F1 (0,342 frente a 0,400), reflejando el impacto de entrenar sin ponderación de clases frente a `class_weight="balanced"` en un problema muy desbalanceado.
 - La extensión confirma que los metadatos administrativos y económicos aportan señal mínima por sí solos (macro-F1 de 0,027) y no mejoran significativamente al modelo basado únicamente en texto (−0,0084, IC 95 % `[−0,0225, +0,0060]`).
 
 **Limitaciones**
