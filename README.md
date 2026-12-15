@@ -106,7 +106,7 @@ Todos los hiperparámetros se eligen por **macro-F1 en validación**. El conjunt
  
 ### 4.1 Comparación de representaciones y modelos
  
-![Curvas de validación LogReg](./resultados/tabla_comparativa.png)
+![Tabla Comparativa de Resultados](./resultados/tabla_comparativa.png)
  
 ![Curvas de validación LogReg](./resultados/paso6_plot3_LogReg.png)
 ![Curvas MLP Word2Vec](./resultados/paso6_plot1_MPL.png)
