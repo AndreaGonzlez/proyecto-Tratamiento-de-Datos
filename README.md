@@ -183,6 +183,8 @@ Entrenamos tres clasificadores (LogReg con la misma búsqueda de hiperparámetro
 | Texto + metadatos | 0,391 | [0,373, 0,416] | 0,511 |
  
 Los metadatos por sí solos apenas superan el baseline mayoritario (macro-F1 de 0,027 frente a 0,005; *accuracy* de 0,146 frente a 0,108), lo que indica que el coste, la duración, la financiación o el país coordinador contienen muy poca información sobre el área científica del proyecto. Al combinarlos con TF-IDF el rendimiento no mejora respecto a usar solo el resumen: la diferencia pareada es de **−0,0084** (IC 95 % `[−0,0225, +0,0060]`), no significativa al contener el cero. En consecuencia, prácticamente toda la capacidad predictiva procede del contenido textual del resumen.
+
+![Resultados Extensión](./resultados/paso10_extension.png)
  
 ## 6. Conclusiones y limitaciones
  
