@@ -206,6 +206,7 @@ Los metadatos por sí solos apenas superan el baseline mayoritario (macro-F1 de 
 ```
 ├── README.md                    ← este informe
 ├── ProyectoFinalDatos.ipynb     ← todo el código (EDA, representaciones, modelos, evaluación, extensión)
+├── requirements.txt
 └── resultados/                  ← figuras y tablas generadas por el notebook
 ```
  
