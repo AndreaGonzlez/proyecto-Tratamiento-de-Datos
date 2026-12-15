@@ -123,7 +123,7 @@ Todos los hiperparámetros se eligen por **macro-F1 en validación**. El conjunt
 | TF-IDF + LogReg − BERT congelado + MLP | +0,0841 | [0,0568, 0,1087] | Sí |
 | TF-IDF + LogReg − Fine-tuning DistilBERT | +0,0569 | [0,0346, 0,0786] | Sí |
 
-
+![Tabla Comparación Paso 8](./resultados/paso8_1.png)
  
 **Discusión.**
 - **TF-IDF + regresión logística es claramente la mejor representación** de las tres que no requieren fine-tuning. Supera a Word2Vec y a BERT congelado en unos 0,08–0,12 puntos de macro-F1, muy por encima del margen de ±0,022. Es coherente con lo esperado: la tarea consiste en distinguir *áreas temáticas*, y el vocabulario técnico concreto de cada área (p. ej. *protein*, *quantum*, *archaeological*) es muy discriminante. Un modelo lineal sobre TF-IDF disperso aprovecha directamente esos términos.
